@@ -64,6 +64,8 @@ function formatAppointmentDate(value: string) {
 function getQrPayload(confirmation: WalkInConfirmation) {
   return [
     `Appointment reference: ${confirmation.referenceCode}`,
+    `Patient: ${confirmation.patientName}`,
+    `Service: ${confirmation.serviceName}`,
     `Date: ${formatAppointmentDate(confirmation.preferredDate)}`,
     `Time: ${formatAppointmentTime(confirmation.preferredTime)}`,
   ].join('\n');
@@ -198,7 +200,7 @@ export const WalkInAppointment: React.FC<WalkInAppointmentProps> = ({ onCreated 
             ) : (
               <p role="status" className="py-12 text-sm text-[#66736f]">Preparing QR code...</p>
             )}
-            <p className="mt-3 text-xs text-[#66736f]">The QR contains the reference number, date, and time as text, so it can be scanned without internet.</p>
+            <p className="mt-3 text-xs text-[#66736f]">Scan to see the patient, service, reference number, date, and time. The QR works without internet.</p>
           </article>
           <div className="no-print flex flex-wrap justify-center gap-3">
             <button type="button" onClick={() => window.print()} className="inline-flex min-h-11 items-center gap-2 bg-[#0f4d3c] px-4 py-2 text-sm font-bold text-white hover:bg-[#17645c]">
