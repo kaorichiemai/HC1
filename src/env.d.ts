@@ -1,4 +1,5 @@
 interface ImportMetaEnv {
+  readonly PROD: boolean;
   readonly VITE_CLERK_PUBLISHABLE_KEY?: string;
   readonly NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY?: string;
 }
