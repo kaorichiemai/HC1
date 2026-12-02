@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { CalendarDays, Camera, CameraOff, Clock3, RotateCcw } from 'lucide-react';
+import { CalendarDays, Camera, CameraOff, Clock3 } from 'lucide-react';
 import jsQR from 'jsqr';
 
 interface AppointmentQrDetails {
@@ -139,11 +139,13 @@ export const OfflineAppointmentScanner: React.FC = () => {
   return (
     <main className="min-h-screen bg-[#f3f7f4] px-4 py-8 text-[#17312e] sm:py-12">
       <section className="mx-auto max-w-xl">
-        <header className="mb-6 text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#17645c]">Mayor Moises R. Flores Health Center</p>
-          <h1 className="mt-2 text-2xl font-bold text-[#0f4d3c]">Offline appointment scanner</h1>
-          <p className="mt-2 text-sm text-[#66736f]">Scan a clinic appointment QR to display its details on this device. No internet connection is needed.</p>
-        </header>
+        {!appointment && (
+          <header className="mb-6 text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#17645c]">Mayor Moises R. Flores Health Center</p>
+            <h1 className="mt-2 text-2xl font-bold text-[#0f4d3c]">Offline appointment scanner</h1>
+            <p className="mt-2 text-sm text-[#66736f]">Scan a clinic appointment QR to display its details on this device. No internet connection is needed.</p>
+          </header>
+        )}
 
         {appointment ? (
           <article className="appointment-print-card border border-[#dce7e1] bg-white p-6 text-center shadow-sm sm:p-8">
@@ -158,11 +160,6 @@ export const OfflineAppointmentScanner: React.FC = () => {
               <div><dt className="flex items-center gap-1 text-xs font-bold uppercase text-[#66736f]"><CalendarDays className="h-3.5 w-3.5" />Appointment date</dt><dd className="mt-1 font-semibold">{appointment.appointmentDate}</dd></div>
               <div><dt className="flex items-center gap-1 text-xs font-bold uppercase text-[#66736f]"><Clock3 className="h-3.5 w-3.5" />Appointment time</dt><dd className="mt-1 font-semibold">{appointment.appointmentTime}</dd></div>
             </dl>
-            <div className="no-print flex justify-center">
-              <button type="button" onClick={() => { setAppointment(null); void startScanning(); }} className="inline-flex min-h-11 items-center gap-2 bg-[#0f4d3c] px-4 py-2 text-sm font-bold text-white hover:bg-[#17645c]">
-                <RotateCcw className="h-4 w-4" />Scan another appointment
-              </button>
-            </div>
           </article>
         ) : (
           <section className="overflow-hidden border border-[#dce7e1] bg-white shadow-sm">
@@ -195,9 +192,11 @@ export const OfflineAppointmentScanner: React.FC = () => {
           </section>
         )}
 
-        <p className="no-print mt-5 text-center text-xs leading-relaxed text-[#66736f]">
-          For offline use, add this scanner to your home screen while connected to the internet, and open it once before going offline.
-        </p>
+        {!appointment && (
+          <p className="no-print mt-5 text-center text-xs leading-relaxed text-[#66736f]">
+            For offline use, add this scanner to your home screen while connected to the internet, and open it once before going offline.
+          </p>
+        )}
       </section>
     </main>
   );
