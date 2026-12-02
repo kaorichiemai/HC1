@@ -62,13 +62,14 @@ function formatAppointmentDate(value: string) {
 }
 
 function getQrPayload(confirmation: WalkInConfirmation) {
-  return [
-    `Appointment reference: ${confirmation.referenceCode}`,
-    `Patient: ${confirmation.patientName}`,
-    `Service: ${confirmation.serviceName}`,
-    `Date: ${formatAppointmentDate(confirmation.preferredDate)}`,
-    `Time: ${formatAppointmentTime(confirmation.preferredTime)}`,
-  ].join('\n');
+  const appointmentUrl = new URL('/', window.location.origin);
+  appointmentUrl.searchParams.set('offline-scan', '1');
+  appointmentUrl.searchParams.set('appointment_reference', confirmation.referenceCode);
+  appointmentUrl.searchParams.set('patient', confirmation.patientName);
+  appointmentUrl.searchParams.set('service', confirmation.serviceName);
+  appointmentUrl.searchParams.set('date', formatAppointmentDate(confirmation.preferredDate));
+  appointmentUrl.searchParams.set('time', formatAppointmentTime(confirmation.preferredTime));
+  return appointmentUrl.toString();
 }
 
 export const WalkInAppointment: React.FC<WalkInAppointmentProps> = ({ onCreated }) => {
@@ -200,7 +201,7 @@ export const WalkInAppointment: React.FC<WalkInAppointmentProps> = ({ onCreated 
             ) : (
               <p role="status" className="py-12 text-sm text-[#66736f]">Preparing QR code...</p>
             )}
-            <p className="mt-3 text-xs text-[#66736f]">Scan to see the patient, service, reference number, date, and time. The QR works without internet.</p>
+            <p className="mt-3 text-xs text-[#66736f]">Scan and open this link to see the appointment card. It works offline after the scanner is installed and opened once online.</p>
           </article>
           <div className="no-print flex flex-wrap justify-center gap-3">
             <button type="button" onClick={() => window.print()} className="inline-flex min-h-11 items-center gap-2 bg-[#0f4d3c] px-4 py-2 text-sm font-bold text-white hover:bg-[#17645c]">

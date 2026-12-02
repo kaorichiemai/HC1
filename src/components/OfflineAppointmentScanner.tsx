@@ -12,12 +12,20 @@ interface AppointmentQrDetails {
 
 function parseAppointmentQr(value: string): AppointmentQrDetails | null {
   const fields = new Map<string, string>();
-  for (const line of value.split(/\r?\n/)) {
-    const separator = line.indexOf(':');
-    if (separator < 0) continue;
-    fields.set(line.slice(0, separator).trim().toLowerCase(), line.slice(separator + 1).trim());
+  try {
+    const url = new URL(value);
+    for (const key of ['appointment_reference', 'patient', 'service', 'date', 'time']) {
+      const fieldValue = url.searchParams.get(key);
+      if (fieldValue !== null) fields.set(key, fieldValue.trim());
+    }
+  } catch {
+    for (const line of value.split(/\r?\n/)) {
+      const separator = line.indexOf(':');
+      if (separator < 0) continue;
+      fields.set(line.slice(0, separator).trim().toLowerCase(), line.slice(separator + 1).trim());
+    }
   }
-  const referenceCode = fields.get('appointment reference') ?? '';
+  const referenceCode = fields.get('appointment_reference') ?? fields.get('appointment reference') ?? '';
   const appointmentDate = fields.get('date') ?? '';
   const appointmentTime = fields.get('time') ?? '';
   if (!/^MFHC-[A-F0-9]{8}$/.test(referenceCode) || !appointmentDate || !appointmentTime) return null;
@@ -37,7 +45,9 @@ export const OfflineAppointmentScanner: React.FC = () => {
   const invalidQrErrorShown = useRef(false);
   const frameRef = useRef<number | null>(null);
   const [stream, setStream] = useState<MediaStream | null>(null);
-  const [appointment, setAppointment] = useState<AppointmentQrDetails | null>(null);
+  const [appointment, setAppointment] = useState<AppointmentQrDetails | null>(
+    () => parseAppointmentQr(window.location.href),
+  );
   const [error, setError] = useState('');
 
   useEffect(() => {
