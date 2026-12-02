@@ -28,6 +28,7 @@ interface WalkInConfirmation {
   referenceCode: string;
   patientName: string;
   serviceName: string;
+  zone: string;
   preferredDate: string;
   preferredTime: string;
 }
@@ -67,6 +68,7 @@ function getQrPayload(confirmation: WalkInConfirmation) {
   appointmentUrl.searchParams.set('appointment_reference', confirmation.referenceCode);
   appointmentUrl.searchParams.set('patient', confirmation.patientName);
   appointmentUrl.searchParams.set('service', confirmation.serviceName);
+  appointmentUrl.searchParams.set('zone', confirmation.zone);
   appointmentUrl.searchParams.set('date', formatAppointmentDate(confirmation.preferredDate));
   appointmentUrl.searchParams.set('time', formatAppointmentTime(confirmation.preferredTime));
   return appointmentUrl.toString();
@@ -158,6 +160,7 @@ export const WalkInAppointment: React.FC<WalkInAppointmentProps> = ({ onCreated 
         referenceCode: result.referenceCode,
         patientName: result.patientName,
         serviceName: result.serviceName,
+        zone: result.zone,
         preferredDate: result.preferredDate,
         preferredTime: result.preferredTime,
       });
@@ -186,13 +189,14 @@ export const WalkInAppointment: React.FC<WalkInAppointmentProps> = ({ onCreated 
             {error && <p role="alert" className="mt-3 text-sm text-rose-800">{error}</p>}
           </div>
           <article className="appointment-print-card mx-auto max-w-xl border-2 border-[#17645c] bg-white p-6 text-center sm:p-8">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#17645c]">Pateros Municipal Health Center</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#17645c]">Mayor Moises R. Flores Health Center</p>
             <h2 className="mt-2 text-2xl font-bold text-[#17312e]">Appointment confirmation</h2>
             <p className="mt-5 text-xs font-bold uppercase tracking-wide text-[#66736f]">Reference number</p>
             <p className="mt-1 break-all font-mono text-2xl font-extrabold text-[#0f4d3c]">{confirmation.referenceCode}</p>
             <div className="my-5 grid gap-3 border-y border-[#dce7e1] py-4 text-left sm:grid-cols-2">
               <div><p className="text-xs font-bold uppercase text-[#66736f]">Patient</p><p className="mt-1 font-semibold">{confirmation.patientName}</p></div>
               <div><p className="text-xs font-bold uppercase text-[#66736f]">Service</p><p className="mt-1 font-semibold">{confirmation.serviceName}</p></div>
+              <div><p className="text-xs font-bold uppercase text-[#66736f]">Barangay</p><p className="mt-1 font-semibold">{confirmation.zone}</p></div>
               <div><p className="text-xs font-bold uppercase text-[#66736f]">Appointment date</p><p className="mt-1 font-semibold">{formatAppointmentDate(confirmation.preferredDate)}</p></div>
               <div><p className="text-xs font-bold uppercase text-[#66736f]">Appointment time</p><p className="mt-1 font-semibold">{formatAppointmentTime(confirmation.preferredTime)}</p></div>
             </div>

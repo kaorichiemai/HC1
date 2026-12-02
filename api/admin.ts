@@ -374,6 +374,7 @@ export default async function handler(request: ApiRequest, response: ApiResponse
         preferredTime,
         patientName,
         serviceName,
+        zone,
         status: 'confirmed',
       });
     }

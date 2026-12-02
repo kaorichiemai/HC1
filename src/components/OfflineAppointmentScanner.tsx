@@ -6,6 +6,7 @@ interface AppointmentQrDetails {
   referenceCode: string;
   patientName: string;
   serviceName: string;
+  zone: string;
   appointmentDate: string;
   appointmentTime: string;
 }
@@ -14,7 +15,7 @@ function parseAppointmentQr(value: string): AppointmentQrDetails | null {
   const fields = new Map<string, string>();
   try {
     const url = new URL(value);
-    for (const key of ['appointment_reference', 'patient', 'service', 'date', 'time']) {
+    for (const key of ['appointment_reference', 'patient', 'service', 'zone', 'date', 'time']) {
       const fieldValue = url.searchParams.get(key);
       if (fieldValue !== null) fields.set(key, fieldValue.trim());
     }
@@ -33,6 +34,7 @@ function parseAppointmentQr(value: string): AppointmentQrDetails | null {
     referenceCode,
     patientName: fields.get('patient') ?? '',
     serviceName: fields.get('service') ?? '',
+    zone: fields.get('zone') ?? '',
     appointmentDate,
     appointmentTime,
   };
@@ -138,20 +140,21 @@ export const OfflineAppointmentScanner: React.FC = () => {
     <main className="min-h-screen bg-[#f3f7f4] px-4 py-8 text-[#17312e] sm:py-12">
       <section className="mx-auto max-w-xl">
         <header className="mb-6 text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#17645c]">Pateros Municipal Health Center</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#17645c]">Mayor Moises R. Flores Health Center</p>
           <h1 className="mt-2 text-2xl font-bold text-[#0f4d3c]">Offline appointment scanner</h1>
           <p className="mt-2 text-sm text-[#66736f]">Scan a clinic appointment QR to display its details on this device. No internet connection is needed.</p>
         </header>
 
         {appointment ? (
           <article className="appointment-print-card border border-[#dce7e1] bg-white p-6 text-center shadow-sm sm:p-8">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#17645c]">Pateros Municipal Health Center</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#17645c]">Mayor Moises R. Flores Health Center</p>
             <h2 className="mt-2 text-2xl font-bold text-[#17312e]">Appointment confirmation</h2>
             <p className="mt-5 text-xs font-bold uppercase tracking-wide text-[#66736f]">Reference number</p>
             <p className="mt-1 break-all font-mono text-2xl font-extrabold text-[#0f4d3c]">{appointment.referenceCode}</p>
             <dl className="my-5 grid gap-3 border-y border-[#dce7e1] py-4 text-left sm:grid-cols-2">
               <div><dt className="text-xs font-bold uppercase text-[#66736f]">Patient</dt><dd className="mt-1 font-semibold">{appointment.patientName || 'Not provided'}</dd></div>
               <div><dt className="text-xs font-bold uppercase text-[#66736f]">Service</dt><dd className="mt-1 font-semibold">{appointment.serviceName || 'Not provided'}</dd></div>
+              <div><dt className="text-xs font-bold uppercase text-[#66736f]">Barangay</dt><dd className="mt-1 font-semibold">{appointment.zone || 'Not provided'}</dd></div>
               <div><dt className="flex items-center gap-1 text-xs font-bold uppercase text-[#66736f]"><CalendarDays className="h-3.5 w-3.5" />Appointment date</dt><dd className="mt-1 font-semibold">{appointment.appointmentDate}</dd></div>
               <div><dt className="flex items-center gap-1 text-xs font-bold uppercase text-[#66736f]"><Clock3 className="h-3.5 w-3.5" />Appointment time</dt><dd className="mt-1 font-semibold">{appointment.appointmentTime}</dd></div>
             </dl>
